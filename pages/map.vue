@@ -23,6 +23,9 @@ async function init(){
  try{
   reports.value=await $fetch("/api/reports")
   await loadGoogle(config.public.googleMapsApiKey)
+  if (!window.google || !window.google.maps) {
+    throw new Error('Google Maps not loaded')
+  }
   const g=window.google
   const map=new g.maps.Map(mapEl.value,{center:{lat:7,lng:100.5},zoom:7})
   for(const r of reports.value){
