@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
   const db = new Database(dbPath, { readonly: true })
 
   try {
-    const reports = db.prepare('SELECT latitude, longitude, severity FROM flood_reports WHERE latitude IS NOT NULL AND longitude IS NOT NULL').all()
+    const reports = db.prepare('SELECT location, province, district, severity, latitude, longitude FROM flood_reports WHERE latitude IS NOT NULL AND longitude IS NOT NULL').all()
     return reports
   } catch (error) {
     console.error('Database error:', error)

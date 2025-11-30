@@ -56,7 +56,15 @@ function drawCircles() {
     })
 
     g.maps.event.addListener(circle, 'mouseover', () => {
-      infoWindow.setContent(`Severity: ${r.severity}`)
+      infoWindow.setContent(`
+        <div style="padding: 10px; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5;">
+          <p style="margin: 0 0 5px 0;"><strong>Location:</strong> ${r.location}</p>
+          <p style="margin: 0 0 5px 0;"><strong>Province:</strong> ${r.province}</p>
+          <p style="margin: 0 0 5px 0;"><strong>District:</strong> ${r.district}</p>
+          <p style="margin: 0 0 10px 0;"><strong>Severity:</strong> ${r.severity}</p>
+          <a href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" style="color: #1a73e8; text-decoration: none;">View on Google Maps</a>
+        </div>
+      `)
       infoWindow.setPosition(circle.getCenter())
       infoWindow.open(map)
     })
