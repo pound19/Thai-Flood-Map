@@ -4,38 +4,38 @@
       <v-card-title class="headline">Report a Flood Incident</v-card-title>
       <v-card-text>
         <v-form ref="form" v-model="valid">
-          <v-text-field
-            v-model="report.location"
-            label="Location"
-            :rules="[v => !!v || 'Location is required']"
-            required
-          ></v-text-field>
-          <v-text-field
+          <v-autocomplete
             v-model="report.province"
+            :items="provinces"
             label="Province"
             :rules="[v => !!v || 'Province is required']"
             required
-          ></v-text-field>
-          <v-text-field
+          ></v-autocomplete>
+          <v-autocomplete
             v-model="report.district"
+            :items="districts"
             label="District"
             :rules="[v => !!v || 'District is required']"
+            :disabled="!report.province"
             required
-          ></v-text-field>
-          <v-slider
-            v-model="report.severity"
-            label="Severity"
-            thumb-label
-            step="1"
-            min="1"
-            max="5"
-            ticks="always"
-            tick-size="4"
-          ></v-slider>
-          <v-btn :disabled="!valid" color="success" class="mr-4" @click="submit">
+          ></v-autocomplete>
+          <div class="d-flex align-center">
+            <span class="mr-4">Severity:</span>
+            <v-rating
+              v-model="report.severity"
+              hover
+              :length="5"
+              :full-icon="'mdi-star'"
+              :empty-icon="'mdi-star-outline'"
+              :color="'warning'"
+              :item-labels="['1', '2', '3', '4', '5']"
+              item-label-position="top"
+            ></v-rating>
+          </div>
+          <v-btn :disabled="!valid" color="success" class="mr-4 mt-4" @click="submit">
             Submit Report
           </v-btn>
-          <v-btn color="error" @click="reset">
+          <v-btn color="error" class="mt-4" @click="reset">
             Reset Form
           </v-btn>
         </v-form>
@@ -48,17 +48,39 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 
 const form = ref(null)
 const valid = ref(false)
 const report = ref({
-  location: '',
   province: '',
   district: '',
-  severity: 1
+  severity: 3
 })
 const submissionStatus = ref(null)
+const provinces = ref([])
+const districts = ref([])
+
+onMounted(async () => {
+  try {
+    provinces.value = await $fetch('/api/provinces')
+  } catch (error) {
+    console.error('Failed to load provinces:', error)
+  }
+})
+
+watch(() => report.value.province, async (newProvince) => {
+  if (newProvince) {
+    report.value.district = ''
+    try {
+      districts.value = await $fetch(`/api/districts?province=${newProvince}`)
+    } catch (error) {
+      console.error('Failed to load districts:', error)
+    }
+  } else {
+    districts.value = []
+  }
+})
 
 async function submit() {
   const { valid: isValid } = await form.value.validate()
@@ -79,6 +101,7 @@ async function submit() {
 
 function reset() {
   form.value.reset()
+  report.value.severity = 3
   submissionStatus.value = null
 }
 </script>
