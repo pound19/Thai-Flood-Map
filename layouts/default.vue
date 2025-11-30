@@ -1,31 +1,33 @@
 <template>
-<v-app>
-  <v-app-bar app color="blue-grey darken-4" dark elevation="4">
-    <v-app-bar-title class="font-weight-bold">
-      <v-icon class="me-2">mdi-water</v-icon>
-      FloodTech
-    </v-app-bar-title>
-    <v-spacer/>
-    <NuxtLink to="/">
-      <v-btn variant="text" prepend-icon="mdi-view-dashboard">
+  <v-app>
+    <v-app-bar app color="primary" dark elevation="4">
+      <v-app-bar-title class="font-weight-bold">
+        <v-icon class="me-2">mdi-water</v-icon>
+        FloodTech
+      </v-app-bar-title>
+      <v-spacer />
+      <v-btn to="/" text>
+        <v-icon left class="mr-2">mdi-view-dashboard</v-icon>
         Dashboard
       </v-btn>
-    </NuxtLink>
-    <NuxtLink to="/map">
-      <v-btn variant="text" prepend-icon="mdi-map">
+      <v-btn to="/map" text>
+        <v-icon left class="mr-2">mdi-map</v-icon>
         Flood Map
       </v-btn>
-    </NuxtLink>
-  </v-app-bar>
-  <v-main class="grey lighten-5" style="min-height: 100vh;">
-    <v-container fluid class="pa-6">
-      <slot/>
-    </v-container>
-  </v-main>
-  <v-footer app color="blue-grey darken-4" dark class="text-center">
-    <v-col cols="12">
-      <small>&copy; 2025 FloodTech - Flood Monitoring System</small>
-    </v-col>
-  </v-footer>
-</v-app>
+      <v-btn to="/report" text>
+        <v-icon left class="mr-2">mdi-alert-plus</v-icon>
+        Report Flood
+      </v-btn>
+    </v-app-bar>
+    <v-main style="background-color: #f5f5f5; min-height: 100vh;">
+      <v-container fluid class="pa-6">
+        <slot />
+      </v-container>
+    </v-main>
+    <v-footer app color="primary" dark class="text-center">
+      <v-col cols="12">
+        <small>&copy; {{ new Date().getFullYear() }} FloodTech - Flood Monitoring System</small>
+      </v-col>
+    </v-footer>
+  </v-app>
 </template>

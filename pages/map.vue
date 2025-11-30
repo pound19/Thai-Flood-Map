@@ -17,6 +17,21 @@ const filteredReports = computed(() => {
   return reports.value.filter(r => r.severity >= minSeverity.value)
 })
 
+const statistics = computed(() => {
+  const reportCount = filteredReports.value.length
+  if (reportCount === 0) {
+    return {
+      totalReports: 0,
+      averageSeverity: 0
+    }
+  }
+  const totalSeverity = filteredReports.value.reduce((sum, report) => sum + report.severity, 0)
+  return {
+    totalReports: reportCount,
+    averageSeverity: (totalSeverity / reportCount).toFixed(2)
+  }
+})
+
 function loadGoogle(key) {
   return new Promise((res, rej) => {
     if (window.google?.maps) return res()
@@ -116,6 +131,18 @@ onMounted(init)
           tick-size="4"
         ></v-slider>
       </div>
+      <v-divider></v-divider>
+      <v-list>
+        <v-list-item title="Statistics"></v-list-item>
+      </v-list>
+      <v-list density="compact" class="pa-2">
+          <v-list-item>
+              <v-list-item-title>Total Reports: {{ statistics.totalReports }}</v-list-item-title>
+          </v-list-item>
+          <v-list-item>
+              <v-list-item-title>Average Severity: {{ statistics.averageSeverity }}</v-list-item-title>
+          </v-list-item>
+      </v-list>
     </v-navigation-drawer>
     <v-main>
       <v-container>
