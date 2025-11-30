@@ -1,7 +1,8 @@
 export default defineNuxtConfig({
-  ssr: true,
+  ssr: false,
   css: ["vuetify/styles","@mdi/font/css/materialdesignicons.css"],
   build:{transpile:["vuetify"]},
+  modules: ['@nuxt/content'],
   runtimeConfig:{
     public:{
       googleMapsApiKey:process.env.NUXT_PUBLIC_GOOGLE_MAPS_API_KEY,

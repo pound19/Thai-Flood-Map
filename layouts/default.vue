@@ -18,6 +18,10 @@
         <v-icon left class="mr-2">mdi-alert-plus</v-icon>
         Report Flood
       </v-btn>
+      <v-btn to="/blog" text>
+        <v-icon left class="mr-2">mdi-post</v-icon>
+        Blog
+      </v-btn>
     </v-app-bar>
     <v-main style="background-color: #f5f5f5; min-height: 100vh;">
       <v-container fluid class="pa-6">
