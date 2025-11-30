@@ -1,0 +1,22 @@
+{
+  "name": "floodtech-nuxt-vuetify-js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "nuxt start",
+    "preview": "nuxt preview"
+  },
+  "dependencies": {
+    "@mdi/font": "^7.4.47",
+    "axios": "^1.7.0",
+    "better-sqlite3": "^12.5.0",
+    "nuxt": "^3.13.0",
+    "vuetify": "^3.7.0"
+  },
+  "devDependencies": {
+    "sass": "^1.69.0",
+    "sass-loader": "^16.0.0"
+  }
+}
