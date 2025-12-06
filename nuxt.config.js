@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  ssr: false,
+  ssr: true,
   css: ["vuetify/styles","@mdi/font/css/materialdesignicons.css"],
   build:{transpile:["vuetify"]},
   modules: ['@nuxt/content'],

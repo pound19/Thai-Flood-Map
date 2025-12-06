@@ -1,6 +1,7 @@
 ---
 title: 'First Blog Post'
 description: 'This is my first blog post using Nuxt Content.'
+date: '2025-11-28'
 ---
 
 # Welcome to my blog!
